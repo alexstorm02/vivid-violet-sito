@@ -211,8 +211,8 @@
 
   .eroe { display: grid; gap: 40px; padding: 24px 0 72px; }
   .apertura { padding: 32px 0 0; display: grid; gap: 24px; max-width: 640px; }
-  h1 { font-size: clamp(54px, 6.2vw, 108px); line-height: .92; letter-spacing: -.015em; }
-  .riga-titolo { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+  h1 { font-size: clamp(54px, 6.2vw, 108px); line-height: 1.04; letter-spacing: -.015em; }
+  .riga-titolo { display: block; overflow: hidden; padding-bottom: .32em; margin-bottom: -.32em; } /* spazio per la coda della "g" */
   .riga-titolo > * { display: block; }
   .tesi { font-size: 18px; max-width: 40ch; }
   .azioni { align-items: center; gap: 28px; }
@@ -260,7 +260,7 @@
     .apertura .tesi, .apertura .azioni, .apertura .nota-eroe { animation: compare .8s cubic-bezier(.2,.7,.2,1) .2s both; }
     .scatto .foto { animation: posa 1.4s cubic-bezier(.2,.7,.2,1) both; }
     .app-in-mano { animation: arriva 1s cubic-bezier(.2,.7,.2,1) .55s both; }
-    @keyframes sale-riga { from { translate: 0 105%; } }
+    @keyframes sale-riga { from { translate: 0 135%; } }
     @keyframes compare { from { translate: 0 14px; } }
     @keyframes posa { from { opacity: 0; translate: 0 16px; } } /* niente ingrandimento: sul telefono uscirebbe dai bordi */
     @keyframes arriva { from { opacity: 0; translate: 0 40px; } }
