@@ -5,15 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://uuwzkvhpurxhmwomjzbr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- Con JavaScript attivo, la cucitura di "Come funziona" parte quando arriva sullo schermo -->
-<script src="inizio.js?v=1"></script>
 <title>Vivid Violet · Ogni mattina, il look giusto.</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Vivid Violet è la stilista IA: ogni mattina ti consiglia cosa indossare in base al meteo, ai tuoi gusti e ai capi del tuo armadio. In arrivo su Android.">
 <meta name="theme-color" content="#0B0910">
 <!-- Modalità giorno/notte: si decide prima di disegnare la pagina (niente lampo) -->
-<script src="tema.js?v=1"></script>
-<script src="/consenso.js?v=1" defer></script>
+<script src="tema.js?v=2"></script>
+<script src="/consenso.js?v=2" defer></script>
 <link rel="canonical" href="https://vividviolet.it/">
 <!-- Anteprima quando il link viene condiviso (WhatsApp, Instagram, Telegram, Facebook...) -->
 <meta property="og:type" content="website">
@@ -22,11 +20,11 @@
 <meta property="og:url" content="https://vividviolet.it/">
 <meta property="og:title" content="Vivid Violet · Ogni mattina, il look giusto.">
 <meta property="og:description" content="La stilista IA che guarda il meteo della tua città, sceglie tra i vestiti che hai già e impara i tuoi gusti. App Android in arrivo.">
-<meta property="og:image" content="https://vividviolet.it/anteprima.png?v=3">
+<meta property="og:image" content="https://vividviolet.it/anteprima.png?v=4">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vivid Violet: Ogni mattina, il look giusto. Accanto, la schermata Look dell'app con il meteo di Roma.">
+<meta property="og:image:alt" content="Vivid Violet: Ogni mattina, il look giusto. Accanto, la schermata Oggi dell'app con il look del giorno e il meteo di Roma.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Il carattere del titolo grande arriva subito, senza "scatto" -->
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,28 +123,12 @@
   .pulsante.contorno:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(167,139,250,.28); }
   .pulsante:disabled { opacity: .6; cursor: progress; transform: none; }
 
-  /* --- Apertura a due colonne su computer: il titolo e la tavola col figurino --- */
-
   /* --- Sezioni --- */
   section { padding: 80px 0; border-top: 1px solid var(--bordo); }
   .titolo-sezione { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
   .titolo-sezione .num { font-family: var(--serif); font-size: 30px; color: var(--argento); }
   h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 5vw, 54px); line-height: 1.05; margin: 0; text-wrap: balance; }
   .intro { color: var(--tenue); max-width: 60ch; margin: 0 0 40px; }
-  /* "Come funziona": la mattina come linea del tempo (orizzontale su computer, verticale sul telefono).
-     La linea è una cucitura tratteggiata; ogni momento è un bottone d'argento cucito con filo viola
-     e ha un'icona a matita. L'ultimo momento chiude la linea. */
-  .mattina { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
-  .momento { position: relative; display: grid; gap: 10px; align-content: start; padding: 30px 28px 0 0; }
-  .momento::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--viola-chiaro) 0 7px, transparent 7px 12px); }
-  .momento:last-child::after { display: none; }
-  .momento::before { content: ""; position: absolute; z-index: 1; left: -2px; top: -7px; width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.7); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.2' fill='%2316131F' stroke='%23C8CAD2' stroke-width='1'/%3E%3Ccircle cx='8' cy='8' r='4.8' fill='none' stroke='%23C8CAD2' stroke-opacity='.35' stroke-width='.6'/%3E%3Cpath d='M5.9 5.9 10.1 10.1M10.1 5.9 5.9 10.1' stroke='%23A78BFA' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .schizzo { width: 44px; height: 44px; margin-bottom: 2px; overflow: visible; }
-  .schizzo .t { fill: none; stroke: var(--argento); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-  .schizzo .t.viola { stroke: var(--viola-chiaro); }
-  .momento .ora { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; color: var(--viola-chiaro); }
-  .momento h3 { margin: 4px 0 0; font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.12; text-wrap: balance; }
-  .momento p { margin: 0; color: var(--tenue); font-size: 14.5px; }
   .presto { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--argento); }
 
   /* Guide di stile: tre riquadri in rilievo con un'icona a matita */
@@ -154,17 +136,8 @@
   .guida { display: grid; align-content: start; gap: 10px; padding: 26px 24px 24px; border-radius: 24px; background: #100D17; border: 1px solid var(--bordo); box-shadow: inset 0 1px 0 rgba(196, 181, 253, .10), 0 4px 0 #0C0A12; color: var(--testo); text-decoration: none; transition: transform .2s ease, border-color .2s; }
   .guida:hover { transform: translateY(-3px); border-color: rgba(167, 139, 250, .55); }
   @media (prefers-reduced-motion: reduce) { .guida, .pulsante { transition: none; } .guida:hover, .pulsante:hover { transform: none; } }
-  .guida .schizzo { margin-bottom: 4px; }
   .guida h3 { margin: 0; font: 500 26px/1.12 var(--serif); text-wrap: balance; }
-  .guida p { margin: 0; color: var(--tenue); font-size: 14.5px; }
   .guida .leggi { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--viola-chiaro); }
-
-  .trasparenza { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; }
-  .regole { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-  .regole li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
-  .regole li::before { content: ""; width: 9px; height: 9px; margin-top: 9px; border: 1px solid var(--argento); transform: rotate(45deg); }
-  .regole strong { font-weight: 600; }
-  .regole span { color: var(--tenue); }
 
   /* --- Lista d'attesa --- */
   .attesa { background: #100D17; border: 1px solid var(--bordo); box-shadow: inset 0 1px 0 rgba(196, 181, 253, .10); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -182,10 +155,10 @@
   .esito.errore { color: var(--errore); }
 
   /* --- Contatti e piede --- */
-  .contatti { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; }
-  .contatti .mail { font-family: var(--serif); font-size: 30px; color: var(--testo); text-decoration: none; border-bottom: 1px solid var(--argento); }
-  footer { padding: 28px 0 44px; border-top: 1px solid var(--bordo); color: var(--tenue); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer { padding: 48px 0 44px; border-top: 1px solid var(--bordo); color: var(--tenue); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
   footer a { color: var(--tenue); }
+  .contatti { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; margin: 0 0 18px; }
+  footer .mail { font: 500 clamp(26px, 3vw, 36px)/1.2 var(--serif); color: var(--testo); text-decoration: none; border-bottom: 1px solid var(--argento); }
 
   /* --- Pulsante sole/luna (compare solo con JavaScript attivo) --- */
   .tema { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(200,202,210,.45); background: transparent; color: var(--argento); cursor: pointer; transition: color .2s, border-color .2s; }
@@ -197,7 +170,7 @@
   html[data-tema="giorno"] .tema .luna { display: block; }
 
   /* --- Modalità giorno: bianco come colore principale, nero e viola per pulsanti e dettagli.
-         I telefoni restano scuri: sono le schermate vere dell'app. --- */
+         Nei telefoni ci sono le schermate vere dell'app, chiare in tutte e due le modalità. --- */
   html[data-tema="giorno"] {
     color-scheme: light;
     --testo: #0B0910;
@@ -220,7 +193,6 @@
   html[data-tema="giorno"] .pulsante.pieno:active { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 0 #4C1D95, 0 4px 10px -4px rgba(76,29,149,.4); }
   html[data-tema="giorno"] .pulsante.contorno { border-color: #0B0910; color: #0B0910; background: #FFFFFF; box-shadow: 0 4px 0 #0B0910; }
   html[data-tema="giorno"] .pulsante.contorno:active { box-shadow: 0 1px 0 #0B0910; }
-  html[data-tema="giorno"] .momento::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.2' fill='%23FFFFFF' stroke='%233D3747' stroke-width='1'/%3E%3Ccircle cx='8' cy='8' r='4.8' fill='none' stroke='%233D3747' stroke-opacity='.35' stroke-width='.6'/%3E%3Cpath d='M5.9 5.9 10.1 10.1M10.1 5.9 5.9 10.1' stroke='%236D28D9' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); box-shadow: 0 2px 3px rgba(30,20,50,.25); }
   html[data-tema="giorno"] .guida { background: #FFFFFF; box-shadow: 0 4px 0 #ECE9F2; }
   html[data-tema="giorno"] .guida:hover { border-color: rgba(109,40,217,.5); }
   html[data-tema="giorno"] .attesa { background: #FFFFFF; box-shadow: 0 4px 0 #ECE9F2; }
@@ -228,51 +200,9 @@
   html[data-tema="giorno"] .salta { background: #FFFFFF; }
   html[data-tema="giorno"] .tesi { opacity: 1; }
 
-  /* --- La tavola dell'apertura: il figurino che si disegna e si veste col meteo (eroe.js, scripts/figurino-sito.mjs nell'app) --- */
-  :root { --pagina: #07060A; }
-  html[data-tema="giorno"] { --pagina: #FFFFFF; }
-  .tavola-eroe { margin: 0; display: grid; justify-items: center; gap: 16px; padding: 8px 0 32px; }
-  .tavola-eroe .foglio { width: min(470px, 100%); perspective: 1200px; }
-  .tavola { display: block; width: 100%; height: auto; overflow: visible; transform: rotateX(var(--inclina, 0deg)) rotateY(var(--gira, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .tavola .t { fill: var(--pagina); stroke: var(--argento); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
-  .tavola .capo { fill: color-mix(in srgb, var(--c) 42%, var(--pagina)); }
-  .tavola .trama { fill: url(#tratteggio); stroke: none; }
-  .tavola .linea { fill: none; stroke: var(--argento); stroke-width: 1; stroke-opacity: .55; stroke-linecap: round; }
-  #tratteggio line { stroke: var(--viola-chiaro); stroke-width: 1; stroke-opacity: .42; }
-  .tavola .nota circle { fill: var(--viola-chiaro); }
-  .tavola .nota path { fill: none; stroke: var(--argento); stroke-width: .9; stroke-dasharray: 2 4; stroke-linecap: round; }
-  .tavola .nota text { font: italic 500 23px var(--serif); fill: var(--testo); }
-  .look.spento { opacity: 0; visibility: hidden; }
-  .tavola .griglia path { fill: none; stroke: var(--argento); stroke-width: .8; stroke-opacity: .28; stroke-dasharray: 3 6; }
-  html.anima-eroe .tavola .griglia { opacity: 0; transition: opacity 1.2s ease; }
-  html.anima-eroe .tavola .griglia.fatto { opacity: 1; }
-  .cartellino { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; width: min(420px, 100%); padding: 14px 18px; border-radius: 18px; background: #100D17; border: 1px solid var(--bordo); box-shadow: inset 0 1px 0 rgba(196,181,253,.10), 0 4px 0 #0C0A12; }
-  html[data-tema="giorno"] .cartellino { background: #FFFFFF; box-shadow: 0 4px 0 #ECE9F2; }
-  .cartellino .icona { grid-row: span 2; width: 40px; height: 40px; margin: 0; }
-  .cartellino .icona[hidden] { display: none; }
-  .cartellino .testi { display: grid; gap: 2px; }
-  .cartellino .dove { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--argento); }
-  .cartellino .frase { font: italic 500 19px/1.25 var(--serif); color: var(--testo); }
-  .scegli { display: flex; gap: 8px; }
-  .scegli button { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(200,202,210,.45); background: transparent; color: var(--argento); font: 600 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; transition: color .2s, border-color .2s, background-color .2s; }
-  .scegli button:hover { color: var(--testo); border-color: var(--viola-chiaro); }
-  .scegli button[aria-pressed="true"] { color: var(--testo); border-color: var(--viola-chiaro); background: rgba(167,139,250,.10); }
-  html[data-tema="giorno"] .scegli button { border-color: rgba(11,9,16,.4); color: var(--testo); }
-  html[data-tema="giorno"] .scegli button[aria-pressed="true"] { border-color: var(--viola-chiaro); background: rgba(109,40,217,.08); }
-  /* Animazione: solo con JavaScript (classe anima-eroe) e senza "riduci animazioni" */
-  html.anima-eroe .tavola .disegna { stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0; transition: stroke-dashoffset var(--d, 1s) cubic-bezier(.55,.1,.35,1) var(--r, 0s), fill-opacity .6s ease calc(var(--r, 0s) + var(--d, 1s) * .7); }
-  html.anima-eroe .tavola .fatto .disegna { stroke-dashoffset: 0; fill-opacity: 1; }
-  html.anima-eroe .tavola .nota { opacity: 0; transition: opacity .6s ease var(--r, 1.5s); }
-  html.anima-eroe .tavola .fatto .nota { opacity: 1; }
-  html.anima-eroe .look { transition: opacity .4s ease, visibility 0s; }
-  html.anima-eroe .look.spento { transition: opacity .4s ease, visibility 0s .4s; }
-  html.anima-eroe .look.spento .disegna, html.anima-eroe .look.spento .nota { transition: none; }
-  html.anima-eroe.fermo .tavola, html.anima-eroe.fermo .tavola * { transition: none !important; }
-  @media (max-width: 920px) { .tavola-eroe .foglio { width: min(420px, 100%); } }
-
   /* =====================================================================
      Apertura editoriale (Vogue + un tocco di Apple): titolo grande a sinistra,
-     la felpa a destra con l'app "in mano", il figurino in una banda sotto.
+     la felpa a destra con l'app "in mano".
      ===================================================================== */
   .voce { position: relative; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--argento); text-decoration: none; padding: 6px 4px; white-space: nowrap; }
   .voce, .link-scendi { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1), color .2s; }
@@ -296,24 +226,16 @@
   .scatto figcaption strong { color: var(--testo); font-weight: 600; }
   /* l'app appoggiata sulla foto: un telefono vero, leggermente girato */
   .app-in-mano { position: absolute; left: -6%; bottom: 9%; width: clamp(120px, 22%, 200px); rotate: -7deg; }
-  .app-in-mano .cornice { aspect-ratio: 9 / 19.5; border-radius: 30px; padding: 7px; background: linear-gradient(150deg, #1A1724, #050407 40%); border: 1px solid var(--bordo); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 3px 0 #1C1826, 0 40px 60px -24px rgba(0,0,0,.9); }
+  .app-in-mano .cornice { aspect-ratio: 1116 / 2480; border-radius: 30px; padding: 7px; background: linear-gradient(150deg, #1A1724, #050407 40%); border: 1px solid var(--bordo); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 3px 0 #1C1826, 0 40px 60px -24px rgba(0,0,0,.9); }
   .app-in-mano .schermo { width: 100%; height: 100%; border-radius: 23px; overflow: hidden; background: #07060A; display: grid; place-items: center; }
   .app-in-mano .schermo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .app-in-mano .schermo svg { width: 48px; fill: var(--viola); opacity: .5; }
-
-  /* la banda della tavola: testo a sinistra, figurino a destra, a tutta larghezza */
-  .banda-tavola { display: grid; gap: 24px; align-items: center; padding: 72px 0 88px; border-top: 1px solid var(--bordo); }
-  .testo-tavola { display: grid; gap: 18px; max-width: 520px; }
-  .frase-tavola { margin: 0; font: 500 clamp(36px, 4.4vw, 64px)/1 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
-  .frase-tavola em { color: var(--viola-chiaro); }
-  .testo-tavola .intro { margin: 0; }
 
   @media (min-width: 921px) {
     .eroe { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 88px); align-items: center; padding: 16px 0 96px; }
     .apertura { padding: 0; }
     /* la didascalia sta a destra, lontana dal telefono appoggiato a sinistra */
     .scatto figcaption { flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
-    .banda-tavola { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 88px); }
   }
   @media (max-width: 920px) {
     /* sul telefono la foto va da bordo a bordo, il telefono resta appoggiato in basso */
@@ -325,6 +247,8 @@
     .voce { display: none; }
   }
   html[data-tema="giorno"] .voce, html[data-tema="giorno"] .link-scendi { color: var(--testo); }
+  /* la schermata è nera: di notte il bordo argento stacca il telefono dallo sfondo */
+  html:not([data-tema="giorno"]) .app-in-mano .cornice { border-color: rgba(214,214,226,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 0 #2C2838, 0 40px 60px -24px rgba(0,0,0,.9); }
   html[data-tema="giorno"] .app-in-mano .cornice { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 50px -24px rgba(30,20,50,.55); }
 
   /* Movimento: il titolo sale riga per riga, la foto si posa, l'app arriva per ultima.
@@ -351,11 +275,16 @@
      resta fermo al centro e cambia schermata mentre scorrono i quattro passi;
      sul telefono ogni passo ha la sua schermata sotto il testo.
      ===================================================================== */
+  .manifesto { margin: 0 auto; max-width: 1100px; padding: 40px 0 112px; text-align: center; }
+  .manifesto p { margin: 0; font: 500 clamp(40px, 5.2vw, 76px)/1.04 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+  .manifesto em { color: var(--viola-chiaro); }
+  .manifesto footer { all: unset; display: block; margin-top: 28px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--argento); }
+  @media (max-width: 920px) { .manifesto { padding: 24px 0 72px; text-align: left; } }
   .banda-app .testa-app { display: grid; gap: 18px; max-width: 720px; margin-bottom: 64px; }
   .banda-app h2 { margin: 0; font: 500 clamp(42px, 5.2vw, 76px)/1 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
   .banda-app h2 em, .passo-app h3 em { color: var(--viola-chiaro); }
   .banda-app .intro { margin: 0; }
-  .passi-app { list-style: none; margin: 0; padding: 0; display: grid; gap: 80px; }
+  .passi-app { list-style: none; margin: 0; padding: 0; display: grid; gap: 64px; }
   .passo-app { display: grid; gap: 18px; align-content: center; }
   .passo-app .numero { margin: 0; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--argento); }
   .passo-app h3 { margin: 0; font: 500 clamp(34px, 3.8vw, 54px)/1.02 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
@@ -365,16 +294,15 @@
   .cornice-app .schermo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .schermo-passo { margin: 14px 0 0; width: min(240px, 66%); }
   .fisso { display: none; }
-  .chiusa-app { margin: 72px 0 0; }
   html[data-tema="giorno"] .cornice-app { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 60px -28px rgba(30,20,50,.5); }
 
   @media (min-width: 921px) {
     .corpo-app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 7vw, 120px); }
     .fisso { display: block; position: sticky; top: max(24px, calc(50vh - 290px)); align-self: start; justify-self: center; width: 262px; }
-    .fisso .schermo img { position: absolute; inset: 0; opacity: 0; }
-    .fisso .schermo img.attiva { opacity: 1; }
+    .fisso .schermo > * { position: absolute; inset: 0; opacity: 0; }
+    .fisso .schermo > .attiva { opacity: 1; }
     .passi-app { gap: 0; }
-    .passo-app { min-height: min(72vh, 640px); }
+    .passo-app { min-height: min(64vh, 540px); }
     .schermo-passo { display: none; }
     /* il passo che stai leggendo è acceso, gli altri in secondo piano ma sempre leggibili (solo se lo script è partito: .vivo) */
     .corpo-app.vivo .passo-app h3, .corpo-app.vivo .passo-app h3 em { color: var(--tenue); transition: color .5s ease; }
@@ -382,8 +310,8 @@
     .corpo-app.vivo .passo-app.attivo h3 em { color: var(--viola-chiaro); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .fisso .schermo img { transition: opacity .55s ease, translate .55s cubic-bezier(.2,.7,.2,1); translate: 0 14px; }
-    .fisso .schermo img.attiva { translate: 0 0; }
+    .fisso .schermo > * { transition: opacity .55s ease, translate .55s cubic-bezier(.2,.7,.2,1); translate: 0 14px; }
+    .fisso .schermo > .attiva { translate: 0 0; }
   }
 
   /* --- La moda incontra l'arte: la copertina di Vertigo, che segue il mouse (arte.js) --- */
@@ -459,12 +387,7 @@
 
   /* --- Telefono e tablet --- */
   @media (max-width: 920px) {
-    .mattina { grid-template-columns: 1fr; max-width: 560px; }
-    .momento { padding: 0 0 40px 30px; }
-    .momento::after { right: auto; bottom: 0; width: 1.5px; height: auto; background: repeating-linear-gradient(180deg, var(--viola-chiaro) 0 7px, transparent 7px 12px); }
-    .momento::before { left: -7px; top: 8px; }
-    .momento:last-child { padding-bottom: 0; }
-    .trasparenza, .attesa, .guide { grid-template-columns: 1fr; }
+    .attesa, .guide { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     /* sul telefono resta il monogramma VV: il nome è subito sotto, e il link lo dice al lettore di schermo */
@@ -483,60 +406,26 @@
     @keyframes apri { from { opacity: 0; translate: 0 -6px; } }
     @keyframes lucida { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
 
-    /* "Come funziona" si cuce quando arriva sullo schermo: filo, bottone e icona, un momento dopo l'altro */
-    html.anima .mattina .momento::after { clip-path: inset(0 100% 0 0); transition: clip-path .4s linear calc(var(--i) * .32s); }
-    html.anima .mattina .momento::before { opacity: 0; scale: .3; transition: opacity .2s ease calc(var(--i) * .32s), scale .4s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * .32s); }
-    html.anima .mattina .schizzo .t { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset .8s cubic-bezier(.45,.05,.3,1) calc(var(--i) * .32s + .1s); }
-    html.anima .mattina.cucita .momento::after { clip-path: inset(0); }
-    html.anima .mattina.cucita .momento::before { opacity: 1; scale: 1; }
-    html.anima .mattina.cucita .schizzo .t { stroke-dashoffset: 0; }
-    @media (max-width: 920px) {
-      html.anima .mattina .momento::after { clip-path: inset(0 0 100% 0); }
-    }
   }
 
   /* =====================================================================
-     Tappa 4: il ritmo delle sezioni sotto l'app. Tutto su nero.
-     Una mattina con gli orari grandi · la banda del manifesto con il bomber
-     a tutta larghezza · regole asciutte · la lista d'attesa grande ·
-     le guide come rubriche di una rivista · contatti leggeri.
+     Il ritmo delle sezioni sotto l'app (pagina accorciata il 31/12/2026).
+     Tutto su nero, col bianco a scelta: la lista d'attesa subito dopo l'app,
+     Vertigo, i piani, le guide come rubriche di una rivista, il fondo pagina.
      ===================================================================== */
-  /* la foto a tutta larghezza esce dalla colonna: niente barra orizzontale */
+  /* sul telefono la felpa va da bordo a bordo: niente barra orizzontale */
   body { overflow-x: clip; }
 
-  /* Come funziona: gli orari diventano i protagonisti, le icone lasciano il posto */
-  #come .occhiello { margin-bottom: 14px; }
-  .mattina .schizzo { display: none; }
-  .momento { gap: 12px; padding-top: 34px; }
-  .momento .ora { font-size: clamp(34px, 3.1vw, 48px); letter-spacing: -.01em; white-space: nowrap; }
-  .momento h3 { font-size: 24px; }
-
-  /* La banda del manifesto */
-  .banda-manifesto { padding: 0 0 96px; }
-  .foto-larga { margin: 0 calc(50% - 50vw); }
-  .foto-larga img { width: 100%; height: clamp(420px, 52vw, 760px); object-fit: cover; object-position: 50% 42%; }
-  .foto-larga figcaption { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1360px; margin: 14px auto 0; padding: 0 clamp(20px, 4vw, 56px); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--tenue); }
-  .foto-larga figcaption strong { color: var(--testo); font-weight: 600; }
-  .manifesto { margin: 80px auto 0; max-width: 1100px; text-align: center; }
-  .manifesto p { margin: 0; font: 500 clamp(40px, 5.6vw, 88px)/1.02 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
-  .manifesto em { color: var(--viola-chiaro); }
-  .manifesto footer { all: unset; display: block; margin-top: 28px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--argento); }
-
-  /* Trasparenza: titolo sopra, quattro regole in due colonne, divise da linee sottili */
-  .trasparenza { grid-template-columns: 1fr; gap: 36px; }
-  .trasparenza .intro { margin-bottom: 0; }
-  .regole { grid-template-columns: 1fr 1fr; gap: 0 56px; }
-  .regole li { display: block; padding: 22px 0 24px; border-top: 1px solid var(--bordo); }
-  .regole li::before { display: none; }
-  .regole strong { display: block; margin-bottom: 6px; font: 500 24px/1.2 var(--serif); }
-
   /* Premium: sotto le note, l'invito */
-  .invito-piani { margin: 28px 0 0; }
+  .trasparenza { max-width: 900px; margin: 14px 0 0; color: var(--tenue); font-size: 14px; }
+  .trasparenza strong { color: var(--testo); font-weight: 600; }
+  .invito-piani { margin: 24px 0 0; }
 
   /* Avvisami al lancio: la sezione più grande, senza riquadro */
   .attesa, html[data-tema="giorno"] .attesa { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 32px 0; grid-template-columns: 1fr; gap: 40px; }
-  .attesa h2 { font-size: clamp(52px, 8vw, 128px); line-height: .92; letter-spacing: -.015em; }
-  .attesa > div > p { max-width: 46ch; font-size: 18px; }
+  .attesa h2 { font-size: clamp(46px, 6.4vw, 96px); line-height: .95; letter-spacing: -.015em; }
+  .attesa > div > p:not(.occhiello) { max-width: 46ch; font-size: 18px; }
+  .attesa .occhiello { margin: 0 0 14px; color: var(--viola-chiaro); opacity: 1; }
   .vantaggi { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
   .vantaggi li { padding: 8px 16px; border: 1px solid rgba(200,202,210,.45); border-radius: 999px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--argento); }
   #modulo { display: grid; gap: 16px 14px; max-width: 760px; }
@@ -545,19 +434,13 @@
 
   /* Guide come rubriche: un elenco da rivista, niente riquadri */
   .guide { grid-template-columns: 1fr; gap: 0; }
-  .guida, html[data-tema="giorno"] .guida { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 8px 40px; align-items: baseline; padding: 30px 0; background: none; border: 0; border-top: 1px solid var(--bordo); border-radius: 0; box-shadow: none; transform: none; }
+  .guida, html[data-tema="giorno"] .guida { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 8px 40px; align-items: baseline; padding: 22px 0; background: none; border: 0; border-top: 1px solid var(--bordo); border-radius: 0; box-shadow: none; transform: none; }
   .guide .guida:last-child { border-bottom: 1px solid var(--bordo); }
-  .guida .schizzo { display: none; }
   .guida .presto { grid-column: 1; grid-row: 1 / span 2; }
-  .guida h3 { grid-column: 2; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; justify-self: start; transition: background-size .45s cubic-bezier(.2,.7,.2,1); }
-  .guida p { grid-column: 2; max-width: 60ch; }
+  .guida h3 { grid-column: 2; font-size: clamp(25px, 2.6vw, 36px); line-height: 1.02; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; justify-self: start; transition: background-size .45s cubic-bezier(.2,.7,.2,1); }
   .guida .leggi { grid-column: 3; grid-row: 1; margin: 0; white-space: nowrap; transition: translate .3s cubic-bezier(.2,.7,.2,1); }
   .guida:hover h3, .guida:focus-visible h3 { background-size: 100% 1px; }
   .guida:hover .leggi, .guida:focus-visible .leggi { translate: 6px 0; }
-
-  /* Contatti: una riga sola, leggera */
-  section[aria-labelledby="titolo-contatti"] { padding: 56px 0; }
-  .contatti .mail { font-size: clamp(30px, 3.6vw, 48px); }
 
   @media (min-width: 921px) {
     #modulo { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
@@ -566,22 +449,15 @@
     #modulo .consenso, #modulo .esito { grid-column: 1 / -1; }
   }
   @media (max-width: 920px) {
-    .foto-larga img { height: auto; aspect-ratio: 4 / 5; object-position: 50% 50%; }
-    .manifesto { margin-top: 56px; text-align: left; }
-    .regole { grid-template-columns: 1fr; }
-    .guida, html[data-tema="giorno"] .guida { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
-    .guida .presto, .guida h3, .guida p, .guida .leggi { grid-column: 1; grid-row: auto; }
-    .momento .ora { font-size: 40px; }
+    .guida, html[data-tema="giorno"] .guida { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+    .guida .presto, .guida h3, .guida .leggi { grid-column: 1; grid-row: auto; }
   }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      /* la foto larga scorre appena più lenta della pagina */
-      .foto-larga img { animation: parallasse-larga linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-      @keyframes parallasse-larga { from { object-position: 50% 30%; } to { object-position: 50% 56%; } }
-      /* il manifesto e i titoli delle sezioni salgono appena entrano */
-      .manifesto p, .attesa h2 { animation: sale-blocco linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      /* i titoli delle sezioni salgono appena entrano */
+      .attesa h2 { animation: sale-blocco linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
       /* tappa 5: anche i titoli delle sezioni salgono appena entrano, una volta sola e senza fermare la lettura */
-      main > section > .titolo-sezione, .banda-app h2, .frase-tavola, .trasparenza .titolo-sezione { animation: sale-blocco linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      main > section > .titolo-sezione, .banda-app h2, .manifesto p { animation: sale-blocco linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
       @keyframes sale-blocco { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
     }
   }
@@ -630,7 +506,7 @@
         <svg class="sole" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg>
         <svg class="luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.6 14.6A8 8 0 1 1 9.4 4.4a6.4 6.4 0 0 0 10.2 10.2Z"/></svg>
       </button>
-      <a class="voce" href="#come">Come funziona</a>
+      <a class="voce" href="#app">L’app</a>
       <a class="voce" href="/vertigo/" translate="no">Vertigo</a>
       <details class="menu-guide">
         <summary class="stato">Guide <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -653,140 +529,86 @@
         <p class="tesi">La stilista che guarda il meteo della tua città, sceglie tra i vestiti che hai già e impara i tuoi gusti. Quando ti manca un capo, ti dice quale.</p>
         <div class="azioni">
           <a class="pulsante pieno" href="#avvisami">Avvisami al lancio</a>
-          <a class="link-scendi" href="#come">Come funziona <span aria-hidden="true">↓</span></a>
+          <a class="link-scendi" href="#app">Guarda l’app <span aria-hidden="true">↓</span></a>
         </div>
         <p class="nota-eroe">App per Android · in arrivo su Google Play · gratis, con Premium facoltativo</p>
       </div>
       <figure class="scatto">
         <div class="foto"><img src="img/moda/felpa-1000.webp?v=1" srcset="img/moda/felpa-640.webp?v=1 640w, img/moda/felpa-1000.webp?v=1 1000w, img/moda/felpa-1400.webp?v=1 1400w" sizes="(max-width: 920px) 100vw, min(56vw, 760px)" width="1400" height="1400" alt="Felpa girocollo stampata con un’opera astratta in nero, bianco, blu e rosa di Alessandro De Luca, davanti al monogramma di Vivid Violet" fetchpriority="high" decoding="async"></div>
         <div class="app-in-mano"><div class="cornice"><div class="schermo">
-          <img src="img/accedi.webp?v=2" width="600" height="1333" alt="L’app Vivid Violet: la schermata di accesso con il pulsante Accedi con Google" decoding="async" data-segnaposto>
+          <img src="img/app/accesso-480.webp?v=1" width="1116" height="2480" alt="L’app Vivid Violet, schermata di accesso: tre monogrammi su nastri di tessuto e il pulsante Accedi con Google" decoding="async" data-segnaposto>
         </div></div></div>
         <figcaption><span>Progetto <span translate="no">Vivid Violet</span></span><span>Felpa con un’opera di <strong translate="no">Alessandro De Luca</strong></span></figcaption>
       </figure>
     </div>
 
-    <div class="banda-tavola">
-      <div class="testo-tavola">
-        <p class="occhiello">La tavola della stilista</p>
-        <p class="frase-tavola">Pioggia, sole o freddo: <em>il look cambia con il cielo.</em></p>
-        <p class="intro">Ogni mattina la stilista veste il figurino con il meteo della tua città. Prova tu: scegli un cielo e guarda come si riveste.</p>
-      </div>
-      <!-- figurino:inizio -->
-    <figure class="tavola-eroe">
-      <div class="foglio">
-        <svg class="tavola" viewBox="-120 -6 520 652" role="img" aria-labelledby="tavola-titolo">
-          <title id="tavola-titolo">Figurino vestito per la pioggia: trench, maglia grigia, pantaloni blu e stivaletti</title>
-          <defs><pattern id="tratteggio" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7"/></pattern></defs>
-          <g class="griglia" aria-hidden="true"><path d="M150 -4V640"/><path d="M136 0h28"/><path d="M140 72h20"/><path d="M136 144h28"/><path d="M140 216h20"/><path d="M136 288h28"/><path d="M140 360h20"/><path d="M136 432h28"/><path d="M140 504h20"/><path d="M136 576h28"/></g>
-          <g class="figura fatto">
-            <g class="corpo"><path class="disegna t" pathLength="1" d="M109 300.9 C110 311.2 112.6 338.2 115.2 362.9 C117.7 387.5 121.9 424.2 124.5 448.6 C127.1 473 128.2 485.2 130.8 509.2 C133.3 533.2 138.5 578.6 140 592.5 A7 7 0 0 0 154 591.5 C153.4 577.5 151.6 531.7 150.5 507.7 C149.4 483.7 147.6 471.7 147.5 447.4 C147.4 423 149.3 386.2 149.9 361.5 C150.5 336.8 150.8 309.5 151 299.1 A21 21 0 0 0 109 300.9Z"/><path class="disegna t" pathLength="1" d="M150.1 307.6 C151.4 317.8 154.9 344.4 158.3 368.6 C161.7 392.8 167.7 429.4 170.6 452.8 C173.4 476.1 173.3 486.6 175.3 508.8 C177.3 531.1 181.4 573.5 182.6 586.4 A7 7 0 0 0 196.6 585.6 C196.3 572.6 195.6 530.1 195.1 507.7 C194.5 485.3 193.8 474.8 193.4 451.2 C193.1 427.6 193.2 390.5 192.9 366 C192.7 341.5 192.1 314.7 191.9 304.4 A21 21 0 0 0 150.1 307.6Z"/><path class="disegna t" pathLength="1" d="M143 92 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 117 192 121 232 C118 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 186 254 183 232 C187 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 92Z"/><path class="disegna t" pathLength="1" d="M143 84 C142.1 89.9 142 96.6 142 102 A8 8 0 0 0 158 102 C158 96.6 157.9 89.9 157 84 A7 7 0 0 0 143 84Z"/><path class="disegna t" pathLength="1" d="M102.1 115.6 C101.4 121.7 99.3 137.6 97.7 152.3 C96.1 166.9 93.2 188.4 92.5 203.5 C91.8 218.6 93 227.4 93.6 242.8 C94.2 258.2 95.6 287.2 96 296.1 A6 6 0 0 0 108 295.9 C108 287 108.1 257.7 108.1 242.5 C108 227.3 106.1 219.1 107.5 204.5 C108.8 189.9 113.8 169.2 116.2 154.8 C118.6 140.5 121 124.4 121.9 118.4 A10 10 0 0 0 102.1 115.6Z"/><path class="disegna t" pathLength="1" d="M179.6 116.3 C183.1 121.8 192.6 136.7 201.1 149.2 C209.6 161.7 228.2 180.8 230.6 191.3 C233.1 201.9 221.8 202.7 215.9 212.3 C209.9 221.9 198.4 242.8 194.9 248.9 A6 6 0 0 0 205.1 255.1 C209 249.2 221.5 230.9 228.2 219.8 C234.9 208.7 247.3 202.1 245.4 188.7 C243.5 175.2 225.1 153 216.9 139.2 C208.8 125.3 199.9 111.2 196.4 105.7 A10 10 0 0 0 179.6 116.3Z"/></g>
-            <g class="look fatto" data-look="pioggia" data-dove="Roma · 9° · pioggia al 70%" data-frase="Trench sopra la maglia e stivaletti che non temono l’acqua." data-titolo="Figurino vestito per la pioggia: trench, maglia grigia, pantaloni blu e stivaletti"><path class="disegna t capo" pathLength="1" style="--c:#5A3A24" d="M135 552 L159 552 C161 606 135.8 622 138.6 631 C144.6 637 133 614 134 602 Z"/><path class="disegna trama" d="M135 552 L159 552 C161 606 135.8 622 138.6 631 C144.6 637 133 614 134 602 Z"/><path class="disegna t capo" pathLength="1" style="--c:#5A3A24" d="M177.6 546 L201.6 546 C203.6 600 203.6 616 200.1 625 C192.6 631 175.6 608 176.6 596 Z"/><path class="disegna trama" d="M177.6 546 L201.6 546 C203.6 600 203.6 616 200.1 625 C192.6 631 175.6 608 176.6 596 Z"/><path class="disegna t capo" pathLength="1" style="--c:#1F2A44" d="M117 232 L185 232 C197 260 197 290 193 290 L150 318 L109 280 C105 280 106 256 117 232 Z"/><path class="disegna trama" d="M117 232 L185 232 C197 260 197 290 193 290 L150 318 L109 280 C105 280 106 256 117 232 Z"/><path class="disegna t capo" pathLength="1" style="--c:#1F2A44" d="M104 301.1 C105 311.4 107.2 338.4 109.8 363.1 C112.4 387.7 117 424.9 119.5 448.9 C122.1 472.9 122.7 484.2 125.2 507.2 C127.8 530.3 133 573.8 134.6 587.2 A12 12 0 0 0 158.5 585.3 C158 571.9 156.6 527.9 155.6 504.9 C154.6 481.9 152.5 471 152.5 447.1 C152.4 423.2 154.6 385.9 155.2 361.2 C155.8 336.5 155.9 309.3 156 298.9 A26 26 0 0 0 104 301.1Z"/><path class="disegna trama" d="M104 301.1 C105 311.4 107.2 338.4 109.8 363.1 C112.4 387.7 117 424.9 119.5 448.9 C122.1 472.9 122.7 484.2 125.2 507.2 C127.8 530.3 133 573.8 134.6 587.2 A12 12 0 0 0 158.5 585.3 C158 571.9 156.6 527.9 155.6 504.9 C154.6 481.9 152.5 471 152.5 447.1 C152.4 423.2 154.6 385.9 155.2 361.2 C155.8 336.5 155.9 309.3 156 298.9 A26 26 0 0 0 104 301.1Z"/><path class="disegna t capo" pathLength="1" style="--c:#1F2A44" d="M145.1 308 C146.4 318.1 149.5 344.8 153 369 C156.4 393.2 162.7 430.1 165.6 453.1 C168.4 476.1 167.9 485.5 169.9 506.9 C171.8 528.3 176.1 568.9 177.3 581.3 A12 12 0 0 0 201.3 580 C201.1 567.5 200.7 526.7 200.3 505.2 C199.8 483.7 198.8 474.1 198.4 450.9 C198.1 427.6 198.5 390.1 198.3 365.6 C198 341.1 197.2 314.3 196.9 304 A26 26 0 0 0 145.1 308Z"/><path class="disegna trama" d="M145.1 308 C146.4 318.1 149.5 344.8 153 369 C156.4 393.2 162.7 430.1 165.6 453.1 C168.4 476.1 167.9 485.5 169.9 506.9 C171.8 528.3 176.1 568.9 177.3 581.3 A12 12 0 0 0 201.3 580 C201.1 567.5 200.7 526.7 200.3 505.2 C199.8 483.7 198.8 474.1 198.4 450.9 C198.1 427.6 198.5 390.1 198.3 365.6 C198 341.1 197.2 314.3 196.9 304 A26 26 0 0 0 145.1 308Z"/><path class="disegna linea" pathLength="1" d="M131.2 329.6 L146.4 584.8"/><path class="disegna linea" pathLength="1" d="M173.2 335.2 L189.2 579.3"/><path class="disegna t capo" pathLength="1" style="--c:#8A8D99" d="M143 96 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 115 192 119 232 C116 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 188 254 185 232 C189 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 96Z"/><path class="disegna trama" d="M143 96 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 115 192 119 232 C116 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 188 254 185 232 C189 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 96Z"/><path class="disegna t capo" pathLength="1" style="--c:#8A8D99" d="M100.1 115.4 C99.4 121.5 97.2 137.3 95.6 152 C94 166.6 91.2 188.3 90.5 203.3 C89.8 218.4 90.9 226.9 91.5 242.1 C92 257.2 93.5 285.6 94 294.3 A8 8 0 0 0 110 294 C110 285.3 110.3 256.6 110.2 241.7 C110.1 226.8 108.1 219.1 109.5 204.7 C110.8 190.2 116 169.4 118.4 155.1 C120.8 140.8 123 124.7 123.9 118.6 A12 12 0 0 0 100.1 115.4Z"/><path class="disegna trama" d="M100.1 115.4 C99.4 121.5 97.2 137.3 95.6 152 C94 166.6 91.2 188.3 90.5 203.3 C89.8 218.4 90.9 226.9 91.5 242.1 C92 257.2 93.5 285.6 94 294.3 A8 8 0 0 0 110 294 C110 285.3 110.3 256.6 110.2 241.7 C110.1 226.8 108.1 219.1 109.5 204.7 C110.8 190.2 116 169.4 118.4 155.1 C120.8 140.8 123 124.7 123.9 118.6 A12 12 0 0 0 100.1 115.4Z"/><path class="disegna t capo" pathLength="1" style="--c:#8A8D99" d="M177.9 117.4 C181.4 122.9 190.8 137.9 199.3 150.3 C207.7 162.7 226.1 181.7 228.7 191.7 C231.2 201.8 220.2 201.5 214.4 210.6 C208.6 219.8 197.3 240.6 193.9 246.6 A8 8 0 0 0 207.6 254.9 C211.4 249.2 223.7 231.5 230.3 220.4 C237 209.3 249.3 202 247.3 188.3 C245.4 174.5 226.9 152 218.7 138 C210.5 124.1 201.6 110.2 198.1 104.6 A12 12 0 0 0 177.9 117.4Z"/><path class="disegna trama" d="M177.9 117.4 C181.4 122.9 190.8 137.9 199.3 150.3 C207.7 162.7 226.1 181.7 228.7 191.7 C231.2 201.8 220.2 201.5 214.4 210.6 C208.6 219.8 197.3 240.6 193.9 246.6 A8 8 0 0 0 207.6 254.9 C211.4 249.2 223.7 231.5 230.3 220.4 C237 209.3 249.3 202 247.3 188.3 C245.4 174.5 226.9 152 218.7 138 C210.5 124.1 201.6 110.2 198.1 104.6 A12 12 0 0 0 177.9 117.4Z"/><path class="disegna linea" pathLength="1" d="M140 96 Q150 106 160 96"/><path class="disegna t capo" pathLength="1" style="--c:#B89A6A" d="M138 96 C130 100 113.8 102 101.8 106 C93.8 136 99.8 196 112 232 C102 270 89 452 83 492 Q150 502 223 488 C217 452 200 276 188 232 C200.2 190 206.2 130 198.2 100 C186.2 96 170 98 162 96 L152 150Z"/><path class="disegna trama" d="M138 96 C130 100 113.8 102 101.8 106 C93.8 136 99.8 196 112 232 C102 270 89 452 83 492 Q150 502 223 488 C217 452 200 276 188 232 C200.2 190 206.2 130 198.2 100 C186.2 96 170 98 162 96 L152 150Z"/><path class="disegna t capo" pathLength="1" style="--c:#B89A6A" d="M97.1 115 C96.3 121 94 136.8 92.4 151.5 C90.8 166.2 88.2 187.9 87.5 203.1 C86.8 218.4 87.7 227.4 88.3 242.9 C88.8 258.4 90.5 287.4 91 296.2 A11 11 0 0 0 113 295.8 C113.1 286.9 113.5 257.5 113.4 242.4 C113.3 227.2 111.1 219.3 112.5 204.9 C113.8 190.4 119.1 169.9 121.5 155.6 C123.9 141.2 126 125.1 126.9 119 A15 15 0 0 0 97.1 115Z"/><path class="disegna trama" d="M97.1 115 C96.3 121 94 136.8 92.4 151.5 C90.8 166.2 88.2 187.9 87.5 203.1 C86.8 218.4 87.7 227.4 88.3 242.9 C88.8 258.4 90.5 287.4 91 296.2 A11 11 0 0 0 113 295.8 C113.1 286.9 113.5 257.5 113.4 242.4 C113.3 227.2 111.1 219.3 112.5 204.9 C113.8 190.4 119.1 169.9 121.5 155.6 C123.9 141.2 126 125.1 126.9 119 A15 15 0 0 0 97.1 115Z"/><path class="disegna t capo" pathLength="1" style="--c:#B89A6A" d="M175.3 119 C178.9 124.5 188.2 139.8 196.6 152 C205 164.2 223.2 182.7 225.7 192.2 C228.2 201.8 217.2 200.5 211.3 209.5 C205.5 218.5 194.1 240.1 190.6 246.3 A11 11 0 0 0 209.4 257.7 C213.3 251.9 225.9 234.3 232.8 222.6 C239.6 210.9 252.2 202.2 250.3 187.8 C248.4 173.4 229.7 150.4 221.4 136.3 C213.2 122.2 204.1 108.5 200.7 103 A15 15 0 0 0 175.3 119Z"/><path class="disegna trama" d="M175.3 119 C178.9 124.5 188.2 139.8 196.6 152 C205 164.2 223.2 182.7 225.7 192.2 C228.2 201.8 217.2 200.5 211.3 209.5 C205.5 218.5 194.1 240.1 190.6 246.3 A11 11 0 0 0 209.4 257.7 C213.3 251.9 225.9 234.3 232.8 222.6 C239.6 210.9 252.2 202.2 250.3 187.8 C248.4 173.4 229.7 150.4 221.4 136.3 C213.2 122.2 204.1 108.5 200.7 103 A15 15 0 0 0 175.3 119Z"/><path class="disegna t capo" pathLength="1" style="--c:#977e57" d="M138 96 L126 140 L146 176 L152 150 Z"/><path class="disegna trama" d="M138 96 L126 140 L146 176 L152 150 Z"/><path class="disegna t capo" pathLength="1" style="--c:#977e57" d="M162 96 L176 136 L158 176 L152 150 Z"/><path class="disegna trama" d="M162 96 L176 136 L158 176 L152 150 Z"/><path class="disegna linea" pathLength="1" d="M153 176 L160 492"/><path class="disegna t capo" pathLength="1" style="--c:#907853" d="M111 228 L189 228 L189 238 L111 238 Z"/><path class="disegna trama" d="M111 228 L189 228 L189 238 L111 238 Z"/><g class="nota"><circle cx="206" cy="262" r="2.2"/><path d="M206 262 L262 236 L278 236"/><text x="286" y="242" text-anchor="start">trench</text></g><g class="nota"><circle cx="136" cy="128" r="2.2"/><path d="M136 128 L44 104 L28 104"/><text x="20" y="110" text-anchor="end">maglia grigia</text></g><g class="nota"><circle cx="200" cy="598" r="2.2"/><path d="M200 598 L262 618 L278 618"/><text x="286" y="624" text-anchor="start">stivaletti</text></g></g>
-            <g class="look spento" data-look="sole" data-dove="Napoli · 24° · sole" data-frase="Camicia di lino e sneakers chiare: oggi la giacca resta a casa." data-titolo="Figurino vestito per il sole: camicia di lino, chino e sneakers"><path class="disegna t capo" pathLength="1" style="--c:#EDEBE6" d="M136 586 L158 586 C160 606 135.8 622 138.6 631 C144.6 637 133 614 135 602 Z"/><path class="disegna trama" d="M136 586 L158 586 C160 606 135.8 622 138.6 631 C144.6 637 133 614 135 602 Z"/><path class="disegna t capo" pathLength="1" style="--c:#EDEBE6" d="M178.6 580 L200.6 580 C202.6 600 203.6 616 200.1 625 C192.6 631 175.6 608 177.6 596 Z"/><path class="disegna trama" d="M178.6 580 L200.6 580 C202.6 600 203.6 616 200.1 625 C192.6 631 175.6 608 177.6 596 Z"/><path class="disegna t capo" pathLength="1" style="--c:#C8B48A" d="M117 232 L185 232 C197 260 197 290 193 290 L150 318 L109 280 C105 280 106 256 117 232 Z"/><path class="disegna trama" d="M117 232 L185 232 C197 260 197 290 193 290 L150 318 L109 280 C105 280 106 256 117 232 Z"/><path class="disegna t capo" pathLength="1" style="--c:#C8B48A" d="M104 301.1 C105 311.4 107.2 338.4 109.8 363.1 C112.4 387.7 117 424.9 119.5 448.9 C122.1 472.9 122.7 484.2 125.2 507.2 C127.8 530.3 133 573.8 134.6 587.2 A12 12 0 0 0 158.5 585.3 C158 571.9 156.6 527.9 155.6 504.9 C154.6 481.9 152.5 471 152.5 447.1 C152.4 423.2 154.6 385.9 155.2 361.2 C155.8 336.5 155.9 309.3 156 298.9 A26 26 0 0 0 104 301.1Z"/><path class="disegna trama" d="M104 301.1 C105 311.4 107.2 338.4 109.8 363.1 C112.4 387.7 117 424.9 119.5 448.9 C122.1 472.9 122.7 484.2 125.2 507.2 C127.8 530.3 133 573.8 134.6 587.2 A12 12 0 0 0 158.5 585.3 C158 571.9 156.6 527.9 155.6 504.9 C154.6 481.9 152.5 471 152.5 447.1 C152.4 423.2 154.6 385.9 155.2 361.2 C155.8 336.5 155.9 309.3 156 298.9 A26 26 0 0 0 104 301.1Z"/><path class="disegna t capo" pathLength="1" style="--c:#C8B48A" d="M145.1 308 C146.4 318.1 149.5 344.8 153 369 C156.4 393.2 162.7 430.1 165.6 453.1 C168.4 476.1 167.9 485.5 169.9 506.9 C171.8 528.3 176.1 568.9 177.3 581.3 A12 12 0 0 0 201.3 580 C201.1 567.5 200.7 526.7 200.3 505.2 C199.8 483.7 198.8 474.1 198.4 450.9 C198.1 427.6 198.5 390.1 198.3 365.6 C198 341.1 197.2 314.3 196.9 304 A26 26 0 0 0 145.1 308Z"/><path class="disegna trama" d="M145.1 308 C146.4 318.1 149.5 344.8 153 369 C156.4 393.2 162.7 430.1 165.6 453.1 C168.4 476.1 167.9 485.5 169.9 506.9 C171.8 528.3 176.1 568.9 177.3 581.3 A12 12 0 0 0 201.3 580 C201.1 567.5 200.7 526.7 200.3 505.2 C199.8 483.7 198.8 474.1 198.4 450.9 C198.1 427.6 198.5 390.1 198.3 365.6 C198 341.1 197.2 314.3 196.9 304 A26 26 0 0 0 145.1 308Z"/><path class="disegna linea" pathLength="1" d="M131.2 329.6 L146.4 584.8"/><path class="disegna linea" pathLength="1" d="M173.2 335.2 L189.2 579.3"/><path class="disegna t capo" pathLength="1" style="--c:#E8E4DA" d="M143 96 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 114 192 118 232 C115 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 189 254 186 232 C190 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 96Z"/><path class="disegna trama" d="M143 96 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 114 192 118 232 C115 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 189 254 186 232 C190 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 96Z"/><path class="disegna t capo" pathLength="1" style="--c:#E8E4DA" d="M99.1 115.2 C98.4 121.3 96.1 137.1 94.5 151.8 C92.9 166.5 90.2 188.2 89.5 203.3 C88.8 218.3 89.8 226.9 90.4 242.1 C91 257.3 92.5 285.6 93 294.4 A9 9 0 0 0 111 294 C111 285.2 111.3 256.5 111.3 241.6 C111.2 226.8 109.1 219.1 110.5 204.7 C111.8 190.3 117 169.6 119.4 155.3 C121.8 140.9 124 124.9 124.9 118.8 A13 13 0 0 0 99.1 115.2Z"/><path class="disegna trama" d="M99.1 115.2 C98.4 121.3 96.1 137.1 94.5 151.8 C92.9 166.5 90.2 188.2 89.5 203.3 C88.8 218.3 89.8 226.9 90.4 242.1 C91 257.3 92.5 285.6 93 294.4 A9 9 0 0 0 111 294 C111 285.2 111.3 256.5 111.3 241.6 C111.2 226.8 109.1 219.1 110.5 204.7 C111.8 190.3 117 169.6 119.4 155.3 C121.8 140.9 124 124.9 124.9 118.8 A13 13 0 0 0 99.1 115.2Z"/><path class="disegna t capo" pathLength="1" style="--c:#E8E4DA" d="M177 118 C180.6 123.4 189.9 138.6 198.4 150.9 C206.8 163.2 225.2 182.1 227.7 191.9 C230.2 201.8 219.2 201 213.5 210.1 C207.7 219.1 196.5 240.1 193.1 246.1 A9 9 0 0 0 208.4 255.5 C212.2 249.7 224.6 232.2 231.3 221 C237.9 209.7 250.3 202 248.3 188.1 C246.4 174.1 227.8 151.5 219.6 137.5 C211.4 123.5 202.4 109.6 199 104 A13 13 0 0 0 177 118Z"/><path class="disegna trama" d="M177 118 C180.6 123.4 189.9 138.6 198.4 150.9 C206.8 163.2 225.2 182.1 227.7 191.9 C230.2 201.8 219.2 201 213.5 210.1 C207.7 219.1 196.5 240.1 193.1 246.1 A9 9 0 0 0 208.4 255.5 C212.2 249.7 224.6 232.2 231.3 221 C237.9 209.7 250.3 202 248.3 188.1 C246.4 174.1 227.8 151.5 219.6 137.5 C211.4 123.5 202.4 109.6 199 104 A13 13 0 0 0 177 118Z"/><path class="disegna t capo" pathLength="1" style="--c:#c5c2b9" d="M140 92 L150 112 L144 116 L134 98 Z"/><path class="disegna trama" d="M140 92 L150 112 L144 116 L134 98 Z"/><path class="disegna t capo" pathLength="1" style="--c:#c5c2b9" d="M160 92 L150 112 L156 116 L166 98 Z"/><path class="disegna trama" d="M160 92 L150 112 L156 116 L166 98 Z"/><path class="disegna linea" pathLength="1" d="M151 114 L152 300"/><g class="nota"><circle cx="112" cy="196" r="2.2"/><path d="M112 196 L44 172 L28 172"/><text x="20" y="178" text-anchor="end">camicia di lino</text></g><g class="nota"><circle cx="186" cy="400" r="2.2"/><path d="M186 400 L262 380 L278 380"/><text x="286" y="386" text-anchor="start">chino</text></g><g class="nota"><circle cx="200" cy="600" r="2.2"/><path d="M200 600 L262 620 L278 620"/><text x="286" y="626" text-anchor="start">sneakers</text></g></g>
-            <g class="look spento" data-look="freddo" data-dove="Milano · 3° · sereno" data-frase="Cappotto di lana e un tocco di colore nella maglia." data-titolo="Figurino vestito per il freddo: cappotto di lana, maglia bordeaux e stivaletti"><path class="disegna t capo" pathLength="1" style="--c:#1A1414" d="M135 552 L159 552 C161 606 135.8 622 138.6 631 C144.6 637 133 614 134 602 Z"/><path class="disegna trama" d="M135 552 L159 552 C161 606 135.8 622 138.6 631 C144.6 637 133 614 134 602 Z"/><path class="disegna t capo" pathLength="1" style="--c:#1A1414" d="M177.6 546 L201.6 546 C203.6 600 203.6 616 200.1 625 C192.6 631 175.6 608 176.6 596 Z"/><path class="disegna trama" d="M177.6 546 L201.6 546 C203.6 600 203.6 616 200.1 625 C192.6 631 175.6 608 176.6 596 Z"/><path class="disegna t capo" pathLength="1" style="--c:#3A3A40" d="M117 232 L185 232 C197 260 197 290 193 290 L150 318 L109 280 C105 280 106 256 117 232 Z"/><path class="disegna trama" d="M117 232 L185 232 C197 260 197 290 193 290 L150 318 L109 280 C105 280 106 256 117 232 Z"/><path class="disegna t capo" pathLength="1" style="--c:#3A3A40" d="M104 301.1 C105 311.4 107.2 338.4 109.8 363.1 C112.4 387.7 117 424.9 119.5 448.9 C122.1 472.9 122.7 484.2 125.2 507.2 C127.8 530.3 133 573.8 134.6 587.2 A12 12 0 0 0 158.5 585.3 C158 571.9 156.6 527.9 155.6 504.9 C154.6 481.9 152.5 471 152.5 447.1 C152.4 423.2 154.6 385.9 155.2 361.2 C155.8 336.5 155.9 309.3 156 298.9 A26 26 0 0 0 104 301.1Z"/><path class="disegna trama" d="M104 301.1 C105 311.4 107.2 338.4 109.8 363.1 C112.4 387.7 117 424.9 119.5 448.9 C122.1 472.9 122.7 484.2 125.2 507.2 C127.8 530.3 133 573.8 134.6 587.2 A12 12 0 0 0 158.5 585.3 C158 571.9 156.6 527.9 155.6 504.9 C154.6 481.9 152.5 471 152.5 447.1 C152.4 423.2 154.6 385.9 155.2 361.2 C155.8 336.5 155.9 309.3 156 298.9 A26 26 0 0 0 104 301.1Z"/><path class="disegna t capo" pathLength="1" style="--c:#3A3A40" d="M145.1 308 C146.4 318.1 149.5 344.8 153 369 C156.4 393.2 162.7 430.1 165.6 453.1 C168.4 476.1 167.9 485.5 169.9 506.9 C171.8 528.3 176.1 568.9 177.3 581.3 A12 12 0 0 0 201.3 580 C201.1 567.5 200.7 526.7 200.3 505.2 C199.8 483.7 198.8 474.1 198.4 450.9 C198.1 427.6 198.5 390.1 198.3 365.6 C198 341.1 197.2 314.3 196.9 304 A26 26 0 0 0 145.1 308Z"/><path class="disegna trama" d="M145.1 308 C146.4 318.1 149.5 344.8 153 369 C156.4 393.2 162.7 430.1 165.6 453.1 C168.4 476.1 167.9 485.5 169.9 506.9 C171.8 528.3 176.1 568.9 177.3 581.3 A12 12 0 0 0 201.3 580 C201.1 567.5 200.7 526.7 200.3 505.2 C199.8 483.7 198.8 474.1 198.4 450.9 C198.1 427.6 198.5 390.1 198.3 365.6 C198 341.1 197.2 314.3 196.9 304 A26 26 0 0 0 145.1 308Z"/><path class="disegna linea" pathLength="1" d="M131.2 329.6 L146.4 584.8"/><path class="disegna linea" pathLength="1" d="M173.2 335.2 L189.2 579.3"/><path class="disegna t capo" pathLength="1" style="--c:#7A1F2B" d="M143 96 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 115 192 119 232 C116 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 188 254 185 232 C189 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 96Z"/><path class="disegna trama" d="M143 96 C139 104 120 102 106 108 C98 114 102 148 112 164 C107.6 198 115 192 119 232 C116 254 107 258 109 280 C111 304 134 318 150 318 C166 318 191 314 193 290 C195 268 188 254 185 232 C189 192 192.4 192 188 158 C198 142 202 108 194 102 C180 96 161 104 157 96Z"/><path class="disegna t capo" pathLength="1" style="--c:#7A1F2B" d="M100.1 115.4 C99.4 121.5 97.2 137.3 95.6 152 C94 166.6 91.2 188.3 90.5 203.3 C89.8 218.4 90.9 226.9 91.5 242.1 C92 257.2 93.5 285.6 94 294.3 A8 8 0 0 0 110 294 C110 285.3 110.3 256.6 110.2 241.7 C110.1 226.8 108.1 219.1 109.5 204.7 C110.8 190.2 116 169.4 118.4 155.1 C120.8 140.8 123 124.7 123.9 118.6 A12 12 0 0 0 100.1 115.4Z"/><path class="disegna trama" d="M100.1 115.4 C99.4 121.5 97.2 137.3 95.6 152 C94 166.6 91.2 188.3 90.5 203.3 C89.8 218.4 90.9 226.9 91.5 242.1 C92 257.2 93.5 285.6 94 294.3 A8 8 0 0 0 110 294 C110 285.3 110.3 256.6 110.2 241.7 C110.1 226.8 108.1 219.1 109.5 204.7 C110.8 190.2 116 169.4 118.4 155.1 C120.8 140.8 123 124.7 123.9 118.6 A12 12 0 0 0 100.1 115.4Z"/><path class="disegna t capo" pathLength="1" style="--c:#7A1F2B" d="M177.9 117.4 C181.4 122.9 190.8 137.9 199.3 150.3 C207.7 162.7 226.1 181.7 228.7 191.7 C231.2 201.8 220.2 201.5 214.4 210.6 C208.6 219.8 197.3 240.6 193.9 246.6 A8 8 0 0 0 207.6 254.9 C211.4 249.2 223.7 231.5 230.3 220.4 C237 209.3 249.3 202 247.3 188.3 C245.4 174.5 226.9 152 218.7 138 C210.5 124.1 201.6 110.2 198.1 104.6 A12 12 0 0 0 177.9 117.4Z"/><path class="disegna trama" d="M177.9 117.4 C181.4 122.9 190.8 137.9 199.3 150.3 C207.7 162.7 226.1 181.7 228.7 191.7 C231.2 201.8 220.2 201.5 214.4 210.6 C208.6 219.8 197.3 240.6 193.9 246.6 A8 8 0 0 0 207.6 254.9 C211.4 249.2 223.7 231.5 230.3 220.4 C237 209.3 249.3 202 247.3 188.3 C245.4 174.5 226.9 152 218.7 138 C210.5 124.1 201.6 110.2 198.1 104.6 A12 12 0 0 0 177.9 117.4Z"/><path class="disegna linea" pathLength="1" d="M140 96 Q150 106 160 96"/><path class="disegna t capo" pathLength="1" style="--c:#2A2733" d="M138 96 C130 100 113.8 102 101.8 106 C93.8 136 99.8 196 112 232 C102 270 89 446 83 486 Q150 496 223 482 C217 446 200 276 188 232 C200.2 190 206.2 130 198.2 100 C186.2 96 170 98 162 96 L152 150Z"/><path class="disegna trama" d="M138 96 C130 100 113.8 102 101.8 106 C93.8 136 99.8 196 112 232 C102 270 89 446 83 486 Q150 496 223 482 C217 446 200 276 188 232 C200.2 190 206.2 130 198.2 100 C186.2 96 170 98 162 96 L152 150Z"/><path class="disegna t capo" pathLength="1" style="--c:#2A2733" d="M97.1 115 C96.3 121 94 136.8 92.4 151.5 C90.8 166.2 88.2 187.9 87.5 203.1 C86.8 218.4 87.7 227.4 88.3 242.9 C88.8 258.4 90.5 287.4 91 296.2 A11 11 0 0 0 113 295.8 C113.1 286.9 113.5 257.5 113.4 242.4 C113.3 227.2 111.1 219.3 112.5 204.9 C113.8 190.4 119.1 169.9 121.5 155.6 C123.9 141.2 126 125.1 126.9 119 A15 15 0 0 0 97.1 115Z"/><path class="disegna trama" d="M97.1 115 C96.3 121 94 136.8 92.4 151.5 C90.8 166.2 88.2 187.9 87.5 203.1 C86.8 218.4 87.7 227.4 88.3 242.9 C88.8 258.4 90.5 287.4 91 296.2 A11 11 0 0 0 113 295.8 C113.1 286.9 113.5 257.5 113.4 242.4 C113.3 227.2 111.1 219.3 112.5 204.9 C113.8 190.4 119.1 169.9 121.5 155.6 C123.9 141.2 126 125.1 126.9 119 A15 15 0 0 0 97.1 115Z"/><path class="disegna t capo" pathLength="1" style="--c:#2A2733" d="M175.3 119 C178.9 124.5 188.2 139.8 196.6 152 C205 164.2 223.2 182.7 225.7 192.2 C228.2 201.8 217.2 200.5 211.3 209.5 C205.5 218.5 194.1 240.1 190.6 246.3 A11 11 0 0 0 209.4 257.7 C213.3 251.9 225.9 234.3 232.8 222.6 C239.6 210.9 252.2 202.2 250.3 187.8 C248.4 173.4 229.7 150.4 221.4 136.3 C213.2 122.2 204.1 108.5 200.7 103 A15 15 0 0 0 175.3 119Z"/><path class="disegna trama" d="M175.3 119 C178.9 124.5 188.2 139.8 196.6 152 C205 164.2 223.2 182.7 225.7 192.2 C228.2 201.8 217.2 200.5 211.3 209.5 C205.5 218.5 194.1 240.1 190.6 246.3 A11 11 0 0 0 209.4 257.7 C213.3 251.9 225.9 234.3 232.8 222.6 C239.6 210.9 252.2 202.2 250.3 187.8 C248.4 173.4 229.7 150.4 221.4 136.3 C213.2 122.2 204.1 108.5 200.7 103 A15 15 0 0 0 175.3 119Z"/><path class="disegna t capo" pathLength="1" style="--c:#22202a" d="M138 96 L126 140 L146 176 L152 150 Z"/><path class="disegna trama" d="M138 96 L126 140 L146 176 L152 150 Z"/><path class="disegna t capo" pathLength="1" style="--c:#22202a" d="M162 96 L176 136 L158 176 L152 150 Z"/><path class="disegna trama" d="M162 96 L176 136 L158 176 L152 150 Z"/><path class="disegna linea" pathLength="1" d="M153 176 L160 486"/><g class="nota"><circle cx="208" cy="300" r="2.2"/><path d="M208 300 L262 276 L278 276"/><text x="286" y="282" text-anchor="start">cappotto di lana</text></g><g class="nota"><circle cx="150" cy="120" r="2.2"/><path d="M150 120 L44 96 L28 96"/><text x="20" y="102" text-anchor="end">maglia bordeaux</text></g><g class="nota"><circle cx="200" cy="598" r="2.2"/><path d="M200 598 L262 618 L278 618"/><text x="286" y="624" text-anchor="start">stivaletti</text></g></g>
-            <g class="corpo"><path class="disegna t" pathLength="1" d="M96 296.4 C96.6 301.6 97.4 307.5 98.2 312.3 A4.8 4.8 0 0 0 107.8 311.7 C108 306.9 108 300.9 108 295.6 A6 6 0 0 0 96 296.4Z"/><path class="disegna t" pathLength="1" d="M196.9 246.9 C193.8 249.1 190.3 251.7 187.5 253.9 A4.8 4.8 0 0 0 192.5 262.1 C195.7 260.7 199.6 258.9 203.1 257.1 A6 6 0 0 0 196.9 246.9Z"/><path class="disegna t" pathLength="1" d="M134.8 52 a15.2 22.3 0 1 0 30.4 0 a15.2 22.3 0 1 0 -30.4 0Z"/><path class="disegna t" pathLength="1" d="M130 46 C128 22 142 18 152 18 C168 18 176 28 172 48 C166 36 158 32 150 32 C140 32 134 38 130 46 Z"/></g>
-          </g>
-        </svg>
-      </div>
-      <figcaption class="cartellino">
-        <svg class="schizzo icona" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" d="M6 24C6 14 14 8 24 8C34 8 42 14 42 24C39 21 35 21 33 24C30 21 26 21 24 24C22 21 18 21 15 24C13 21 9 21 6 24Z"/><path class="t" d="M24 24V38C24 41 20 41 20 38"/><path class="t viola" d="M12 32l-1 3M37 31l-1 3M31 37l-1 3"/></svg>
-        <svg class="schizzo icona" viewBox="0 0 48 48" aria-hidden="true" focusable="false" hidden><path class="t" d="M24 15a9 9 0 1 0 .01 0"/><path class="t viola" d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.5 3.5M34.5 34.5 38 38M10 38l3.5-3.5M34.5 13.5 38 10"/></svg>
-        <svg class="schizzo icona" viewBox="0 0 48 48" aria-hidden="true" focusable="false" hidden><path class="t" d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path class="t viola" d="M20 9l4 4 4-4M20 39l4-4 4 4M9 20l5.5 1.5L13 16M39 28l-5.5-1.5L35 32M9 28l5.5-1.5L13 32M39 20l-5.5 1.5L35 16"/></svg>
-        <span class="testi"><span class="dove">Roma · 9° · pioggia al 70%</span><span class="frase">Trench sopra la maglia e stivaletti che non temono l’acqua.</span></span>
-      </figcaption>
-      <div class="scegli" role="group" aria-label="Prova un altro meteo">
-        <button type="button" aria-pressed="true">Pioggia</button><button type="button" aria-pressed="false">Sole</button><button type="button" aria-pressed="false">Freddo</button>
-      </div>
-    </figure>
-    <!-- figurino:fine -->
-    </div>
+    <blockquote class="manifesto">
+      <p>Vestirti bene con quello che hai, <em>e comprare solo ciò che ti serve.</em></p>
+      <footer>L’idea di <span translate="no">Vivid Violet</span></footer>
+    </blockquote>
 
     <section class="banda-app" id="app" aria-labelledby="titolo-app">
       <div class="testa-app">
         <p class="occhiello">L’app</p>
         <h2 id="titolo-app">Quattro gesti, <em>ogni giorno.</em></h2>
-        <p class="intro">Le schermate vere dell’app, ancora in sviluppo. I capi segnati “Esempio” servono solo per la prova: non sono in vendita.</p>
+        <p class="intro">L’app è ancora in sviluppo: ecco com’è oggi.</p>
       </div>
       <div class="corpo-app">
-        <div class="fisso" aria-hidden="true"><div class="cornice-app"><div class="schermo"><img class="attiva" src="img/app/look-480.webp?v=1" srcset="img/app/look-480.webp?v=1 480w, img/app/look-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Look: la frase della stilista e il figurino vestito con impermeabile, felpa, jeans e stivali da pioggia" loading="lazy" decoding="async"><img aria-hidden="true" src="img/app/swipe-480.webp?v=1" srcset="img/app/swipe-480.webp?v=1 480w, img/app/swipe-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Swipe IA: la carta di un paio di jeans con i pulsanti no, super like e mi piace" loading="lazy" decoding="async"><img aria-hidden="true" src="img/app/armadio-480.webp?v=1" srcset="img/app/armadio-480.webp?v=1 480w, img/app/armadio-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Armadio: il pulsante Aggiungi capo, Il mio Avatar e un impermeabile nero appeso alla gruccia" loading="lazy" decoding="async"><img aria-hidden="true" src="img/app/cerca-480.webp?v=1" srcset="img/app/cerca-480.webp?v=1 480w, img/app/cerca-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Cerca: la barra di ricerca e due capi di esempio, un blazer e un cardigan" loading="lazy" decoding="async"></div></div></div>
+        <div class="fisso" aria-hidden="true"><div class="cornice-app"><div class="schermo"><img class="attiva" src="img/app/oggi-480.webp?v=2" srcset="img/app/oggi-480.webp?v=2 480w, img/app/oggi-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Oggi: il meteo di Roma, una figura in cappotto viola e la frase della stilista che spiega il look" loading="lazy" decoding="async"><img src="img/app/armadio-480.webp?v=2" srcset="img/app/armadio-480.webp?v=2 480w, img/app/armadio-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Armadio: una gruccia vuota e il pulsante per aggiungere il primo capo" loading="lazy" decoding="async"><img src="img/app/calendario-480.webp?v=2" srcset="img/app/calendario-480.webp?v=2 480w, img/app/calendario-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Calendario: l’outfit scelto per giovedì 31 dicembre, con giacca, felpa, jeans e scarponcini" loading="lazy" decoding="async"><img src="img/app/studio-480.webp?v=2" srcset="img/app/studio-480.webp?v=2 480w, img/app/studio-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Vivid Studio: la storia «Nero di sera» nel modello Minimal, con i capi dell’outfit" loading="lazy" decoding="async"></div></div></div>
         <ol class="passi-app">
           <li class="passo-app">
-            <p class="numero">01 · Look del giorno</p>
+            <p class="numero">01 · Oggi</p>
             <h3>Il look del giorno, <em>spiegato.</em></h3>
-            <p class="testo-passo">Il meteo della tua città, i vestiti che hai già e i gusti che ha imparato: ogni mattina un outfit completo, con una frase che spiega ogni scelta.</p>
-            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/look-480.webp?v=1" srcset="img/app/look-480.webp?v=1 480w, img/app/look-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Look: la frase della stilista e il figurino vestito con impermeabile, felpa, jeans e stivali da pioggia" loading="lazy" decoding="async"></div></div></figure>
+            <p class="testo-passo">Il meteo della tua città, i vestiti che hai già e i tuoi gusti: ogni mattina un outfit completo, con una frase che spiega la scelta. Con Swipe IA voti qualche capo, e il look di domani ti somiglia di più.</p>
+            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/oggi-480.webp?v=2" srcset="img/app/oggi-480.webp?v=2 480w, img/app/oggi-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Oggi: il meteo di Roma, una figura in cappotto viola e la frase della stilista che spiega il look" loading="lazy" decoding="async"></div></div></figure>
           </li>
           <li class="passo-app">
-            <p class="numero">02 · Swipe IA</p>
-            <h3>Un voto, <em>e ti conosce meglio.</em></h3>
-            <p class="testo-passo">Scorri i capi e scegli: mi piace, no o super like. Ogni voto insegna alla stilista cosa ti somiglia, e il look di domani cambia.</p>
-            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/swipe-480.webp?v=1" srcset="img/app/swipe-480.webp?v=1 480w, img/app/swipe-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Swipe IA: la carta di un paio di jeans con i pulsanti no, super like e mi piace" loading="lazy" decoding="async"></div></div></figure>
-          </li>
-          <li class="passo-app">
-            <p class="numero">03 · Armadio</p>
+            <p class="numero">02 · Armadio</p>
             <h3>Il tuo armadio, <em>in tasca.</em></h3>
-            <p class="testo-passo">Fotografi i tuoi capi una volta e il look del giorno parte da lì. Con Il mio Avatar li provi sul figurino prima di vestirti.</p>
-            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/armadio-480.webp?v=1" srcset="img/app/armadio-480.webp?v=1 480w, img/app/armadio-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Armadio: il pulsante Aggiungi capo, Il mio Avatar e un impermeabile nero appeso alla gruccia" loading="lazy" decoding="async"></div></div></figure>
+            <p class="testo-passo">Fotografi i tuoi vestiti una volta sola e il look del giorno parte da lì. Se manca un capo, ti dice quale.</p>
+            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/armadio-480.webp?v=2" srcset="img/app/armadio-480.webp?v=2 480w, img/app/armadio-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Armadio: una gruccia vuota e il pulsante per aggiungere il primo capo" loading="lazy" decoding="async"></div></div></figure>
           </li>
           <li class="passo-app">
-            <p class="numero">04 · Esplora</p>
-            <h3>Il guardaroba della stilista, <em>capo per capo.</em></h3>
-            <p class="testo-passo">Centinaia di capi da cercare per nome, colore, stagione o pioggia, ognuno con le sue caratteristiche: per farti venire un’idea, non per vendere.</p>
-            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/cerca-480.webp?v=1" srcset="img/app/cerca-480.webp?v=1 480w, img/app/cerca-800.webp?v=1 800w" sizes="(max-width: 920px) 240px, 280px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Cerca: la barra di ricerca e due capi di esempio, un blazer e un cardigan" loading="lazy" decoding="async"></div></div></figure>
+            <p class="numero">03 · Calendario</p>
+            <h3>Il look di sabato, <em>già deciso.</em></h3>
+            <p class="testo-passo">Salvi gli outfit che ti piacciono e li metti nel giorno giusto. Quella mattina li ritrovi in Oggi, con un avviso se il tempo non è d’accordo.</p>
+            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/calendario-480.webp?v=2" srcset="img/app/calendario-480.webp?v=2 480w, img/app/calendario-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Calendario: l’outfit scelto per giovedì 31 dicembre, con giacca, felpa, jeans e scarponcini" loading="lazy" decoding="async"></div></div></figure>
+          </li>
+          <li class="passo-app">
+            <p class="numero">04 · Vivid Studio</p>
+            <h3>Il tuo outfit <em>diventa una storia.</em></h3>
+            <p class="testo-passo">Vivid Studio impagina i tuoi capi in una storia per i social, in due stili: Minimal e Archive. Poi la salvi o la condividi.</p>
+            <figure class="schermo-passo"><div class="cornice-app"><div class="schermo"><img src="img/app/studio-480.webp?v=2" srcset="img/app/studio-480.webp?v=2 480w, img/app/studio-800.webp?v=2 800w" sizes="(max-width: 920px) 240px, 262px" width="1116" height="2480" alt="L’app Vivid Violet, schermata Vivid Studio: la storia «Nero di sera» nel modello Minimal, con i capi dell’outfit" loading="lazy" decoding="async"></div></div></figure>
           </li>
         </ol>
       </div>
-      <p class="chiusa-app"><a class="pulsante pieno" href="#avvisami">Avvisami al lancio</a></p>
     </section>
 
-    <section id="come" aria-labelledby="titolo-come">
-      <p class="occhiello">Una mattina con <span translate="no">Vivid Violet</span></p>
-      <div class="titolo-sezione"><span class="num">I</span><h2 id="titolo-come">Come funziona</h2></div>
-      <p class="intro">Dal risveglio alla porta di casa: una mattina con Vivid Violet. L'obiettivo è vestirti bene con quello che hai e comprare solo ciò che ti serve davvero.</p>
-      <ol class="mattina">
-        <li class="momento" style="--i:0">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" pathLength="1" d="M19 11a7 7 0 1 0 .01 0"/><path class="t" pathLength="1" d="M19 4v3M8 18h-3M10 9 8 7M28 9l2-2"/><path class="t" pathLength="1" d="M12 37H34C39 37 41 31 37 28C37 22 30 20 27 24C24 20 17 22 18 28C13 28 10 34 12 37Z"/></svg>
-          <span class="ora">7:30</span>
-          <h3>Il meteo l'ha già guardato lei.</h3>
-          <p>Apri l'app: temperatura, pioggia e stagione della tua città sono già lì.</p>
-        </li>
-        <li class="momento" style="--i:1">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" pathLength="1" d="M17 9C17 7 31 7 31 9C31 13 28 15 29 19C30 23 33 25 32 31C31 34 17 34 16 31C15 25 18 23 19 19C20 15 17 13 17 9Z"/><path class="t" pathLength="1" d="M24 34V43M18 43H30"/><path class="t" pathLength="1" d="M22 7V5H26V7"/><path class="t viola" pathLength="1" d="M24 10V31"/></svg>
-          <span class="ora">7:31</span>
-          <h3>Ecco il tuo look.</h3>
-          <p>Un outfit completo, con una frase che spiega ogni scelta.</p>
-        </li>
-        <li class="momento" style="--i:2">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" pathLength="1" d="M8 26 22 12H37V27L23 41Z"/><path class="t" pathLength="1" d="M32.5 16.5a2 2 0 1 0 .01 0"/><path class="t" pathLength="1" d="M33 17C38 11 42 13 44 7"/><path class="t" pathLength="1" d="M17 28l8-8M20 32l6-6"/></svg>
-          <span class="ora">7:32</span>
-          <h3>Manca un capo? Te lo dice lei.</h3>
-          <p>Ti suggerisce il capo che completerebbe il look, con le sue caratteristiche.</p>
-        </li>
-        <li class="momento" style="--i:3">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" pathLength="1" d="M31 9A15 15 0 1 0 39 33A12 12 0 1 1 31 9Z"/><path class="t" pathLength="1" d="M13 9v8M9 13h8"/><path class="t viola" pathLength="1" d="M40 6v4M38 8h4"/></svg>
-          <span class="ora">La sera</span>
-          <h3>Due minuti di Swipe IA.</h3>
-          <p>Scorri i capi che ti propone e dai un voto: mi piace, non mi piace o super like. Ogni voto le insegna i tuoi gusti, e il look di domani sarà ancora più tuo.</p>
-        </li>
-        <li class="momento" style="--i:4">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" pathLength="1" d="M24 14C24 10 28 10 28 13C28 15 24 15 24 18"/><path class="t" pathLength="1" d="M24 18 8 30C6 32 7 35 10 35H38C41 35 42 32 40 30L24 18"/><path class="t" pathLength="1" d="M14 35V39M34 35V39"/></svg>
-          <span class="ora">Quando vuoi</span>
-          <h3>Il tuo armadio.</h3>
-          <p>Fotografa i tuoi vestiti: il look del giorno usa prima di tutto quello che hai già.</p>
-        </li>
-      </ol>
+    <section id="avvisami" aria-labelledby="titolo-avvisami">
+      <div class="attesa">
+        <div>
+          <p class="occhiello">Lista d'attesa</p>
+          <div class="titolo-sezione"><span class="num">I</span><h2 id="titolo-avvisami">Avvisami al lancio</h2></div>
+          <p>Lascia la tua email: ti scriviamo una sola volta, quando Vivid Violet arriva su Google Play.</p>
+          <ul class="vantaggi"><li>Gratis</li><li>App per Android</li><li>Un’email sola, al lancio</li></ul>
+        </div>
+        <form id="modulo" novalidate>
+          <label class="campo" for="email">La tua email
+            <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required maxlength="254" placeholder="nome@esempio.it">
+          </label>
+          <div class="trappola" aria-hidden="true">
+            <label for="sito_web">Lascia vuoto</label>
+            <input id="sito_web" name="sito_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="consenso" for="consenso">
+            <input id="consenso" name="consenso" type="checkbox" required>
+            <span>Acconsento a ricevere un'email di avviso al lancio dell'app. Ho letto l'<a href="privacy.html">informativa privacy</a>.</span>
+          </label>
+          <button class="pulsante pieno" type="submit" id="invia">Avvisami</button>
+          <p class="esito" id="esito" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
-
-    <div class="banda-manifesto">
-      <figure class="foto-larga">
-        <img src="img/moda/bomber-1080.webp?v=1" srcset="img/moda/bomber-640.webp?v=1 640w, img/moda/bomber-1080.webp?v=1 1080w" sizes="100vw" width="1080" height="1080" alt="Bomber stampato con un’opera astratta bianca, grigia e rossa di Alessandro De Luca, appoggiato accanto a jeans neri e sneakers" loading="lazy" decoding="async">
-        <figcaption><span>Progetto <span translate="no">Vivid Violet</span></span><span>Bomber con un’opera di <strong translate="no">Alessandro De Luca</strong></span></figcaption>
-      </figure>
-      <blockquote class="manifesto">
-        <p>Vestirti bene con quello che hai, <em>e comprare solo ciò che ti serve.</em></p>
-        <footer>L’idea di <span translate="no">Vivid Violet</span></footer>
-      </blockquote>
-    </div>
 
     <section id="arte" aria-labelledby="titolo-arte">
       <div class="vetrina">
@@ -809,23 +631,8 @@
       </div>
     </section>
 
-    <section aria-labelledby="titolo-trasparenza">
-      <div class="trasparenza">
-        <div>
-          <div class="titolo-sezione"><span class="num">III</span><h2 id="titolo-trasparenza">Trasparenza, sempre</h2></div>
-          <p class="intro">Oggi Vivid Violet non vende niente e non guadagna sui capi che ti consiglia. Se un giorno arriveranno i negozi partner, queste sono le regole che seguiremo dal primo giorno.</p>
-        </div>
-        <ul class="regole">
-          <li><div><strong>Link di affiliazione dichiarati.</strong> <span>Ogni pagina prodotto avviserà che, se acquisti, Vivid Violet può ricevere una commissione. Il prezzo per chi compra non cambia.</span></div></li>
-          <li><div><strong>Prezzi aggiornati e confrontabili.</strong> <span>Prezzo, eventuale sconto e disponibilità arriveranno dai feed ufficiali dei negozi, con la data dell'ultimo aggiornamento.</span></div></li>
-          <li><div><strong>Consigli prima delle vendite.</strong> <span>L'outfit nasce da meteo e gusti personali; i negozi entrano in gioco quando un capo manca davvero.</span></div></li>
-          <li><div><strong>Dati personali al sicuro.</strong> <span>Ogni utente vede solo i propri dati; non vendiamo informazioni personali a terzi.</span></div></li>
-        </ul>
-      </div>
-    </section>
-
     <section id="premium" aria-labelledby="titolo-premium">
-      <div class="titolo-sezione"><span class="num">IV</span><h2 id="titolo-premium">Gratis o Premium</h2></div>
+      <div class="titolo-sezione"><span class="num">III</span><h2 id="titolo-premium">Gratis o Premium</h2></div>
       <p class="intro">Vivid Violet è gratuita. Premium toglie i limiti di ogni giorno, per chi la usa tanto.</p>
       <div class="piani">
         <article class="piano" aria-labelledby="piano-gratis">
@@ -849,80 +656,41 @@
         </article>
       </div>
       <p class="note-piani">Premium si potrà attivare dall’app, quando sarà su Google Play: paghi con Google Play, si rinnova da solo e lo disdici quando vuoi. Non c’è una prova gratuita. Prezzi, rinnovo e disdetta sono spiegati nei <a href="termini.html">Termini</a>.</p>
-      <p class="invito-piani"><a class="link-scendi" href="#avvisami">Avvisami al lancio <span aria-hidden="true">↓</span></a></p>
-    </section>
-
-    <section id="avvisami" aria-labelledby="titolo-avvisami">
-      <div class="attesa">
-        <div>
-          <p class="occhiello">Lista d'attesa</p>
-          <div class="titolo-sezione"><span class="num">V</span><h2 id="titolo-avvisami">Avvisami al lancio</h2></div>
-          <p>Lascia la tua email: ti scriviamo una sola volta, quando Vivid Violet arriva su Google Play.</p>
-          <ul class="vantaggi"><li>Gratis</li><li>App per Android</li><li>Un’email sola, al lancio</li></ul>
-        </div>
-        <form id="modulo" novalidate>
-          <label class="campo" for="email">La tua email
-            <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required maxlength="254" placeholder="nome@esempio.it">
-          </label>
-          <div class="trappola" aria-hidden="true">
-            <label for="sito_web">Lascia vuoto</label>
-            <input id="sito_web" name="sito_web" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <label class="consenso" for="consenso">
-            <input id="consenso" name="consenso" type="checkbox" required>
-            <span>Acconsento a ricevere un'email di avviso al lancio dell'app. Ho letto l'<a href="privacy.html">informativa privacy</a>.</span>
-          </label>
-          <button class="pulsante pieno" type="submit" id="invia">Avvisami</button>
-          <p class="esito" id="esito" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+      <p class="trasparenza"><strong>Trasparenza, sempre.</strong> Oggi Vivid Violet non vende niente e non guadagna sui capi che ti consiglia. Ogni persona vede solo i propri dati, e non li vendiamo a nessuno.</p>
+      <p class="invito-piani"><a class="link-scendi" href="#avvisami">Avvisami al lancio <span aria-hidden="true">↑</span></a></p>
     </section>
 
     <section id="guide" aria-labelledby="titolo-guide">
-      <div class="titolo-sezione"><span class="num">VI</span><h2 id="titolo-guide">Guide di stile</h2></div>
-      <p class="intro">I consigli della stilista, da leggere già adesso: cosa mettersi con il freddo o con il caldo, sotto la pioggia, e come abbinare i colori.</p>
+      <div class="titolo-sezione"><span class="num">IV</span><h2 id="titolo-guide">Guide di stile</h2></div>
+      <p class="intro">I consigli della stilista, da leggere già adesso.</p>
       <div class="guide">
         <a class="guida" href="guide/cosa-mettersi-in-base-alla-temperatura.html">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" d="M19 11a7 7 0 1 0 .01 0"/><path class="t" d="M19 4v3M8 18h-3M10 9 8 7M28 9l2-2"/><path class="t" d="M12 37H34C39 37 41 31 37 28C37 22 30 20 27 24C24 20 17 22 18 28C13 28 10 34 12 37Z"/></svg>
           <span class="presto">Guida · temperatura</span>
           <h3>Cosa mettersi in base alla temperatura</h3>
-          <p>Dai 3 ai 25 gradi: cosa indossare sopra, sotto e ai piedi, e come vestirsi a strati quando la giornata cambia.</p>
           <span class="leggi">Leggi la guida →</span>
         </a>
         <a class="guida" href="guide/cosa-mettersi-quando-piove.html">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" d="M6 24C6 14 14 8 24 8C34 8 42 14 42 24C39 21 35 21 33 24C30 21 26 21 24 24C22 21 18 21 15 24C13 21 9 21 6 24Z"/><path class="t" d="M24 24V38C24 41 20 41 20 38"/><path class="t viola" d="M12 32l-1 3M37 31l-1 3M31 37l-1 3"/></svg>
           <span class="presto">Guida · pioggia</span>
           <h3>Cosa mettersi quando piove</h3>
-          <p>Quale capospalla e quali scarpe scegliere, cosa evitare e come restare eleganti anche con l'ombrello.</p>
           <span class="leggi">Leggi la guida →</span>
         </a>
         <a class="guida" href="guide/come-abbinare-i-colori-dei-vestiti.html">
-          <svg class="schizzo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="t" d="M19 10a9 9 0 1 0 .01 0"/><path class="t" d="M29 10a9 9 0 1 0 .01 0"/><path class="t viola" d="M24 19a9 9 0 1 0 .01 0"/></svg>
           <span class="presto">Guida · colori</span>
           <h3>Come abbinare i colori dei vestiti</h3>
-          <p>Neutri, colori di base e colori forti: le coppie che stanno bene, quelle da evitare e le scarpe colorate.</p>
           <span class="leggi">Leggi la guida →</span>
         </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="titolo-contatti">
-      <div class="titolo-sezione"><span class="num">VII</span><h2 id="titolo-contatti">Contatti</h2></div>
-      <div class="contatti">
-        <a class="mail" href="mailto:info@vividviolet.it">info@vividviolet.it</a>
-        <span class="intro" style="margin:0">Per negozi, partner e stampa.</span>
       </div>
     </section>
   </main>
 
   <footer>
+    <p class="contatti"><a class="mail" href="mailto:info@vividviolet.it">info@vividviolet.it</a> Per negozi, partner e stampa.</p>
     <span>© 2026 <span translate="no">Vivid Violet</span></span>
     <span><a href="guide/">Guide di stile</a> · <a href="vertigo/"><span translate="no">Vertigo</span></a> · <a href="privacy-app.html">Privacy app</a> · <a href="privacy.html">Privacy lista d'attesa</a> · <a href="termini.html">Termini</a> · <a href="copyright.html">Copyright</a> · <a href="elimina-account.html">Elimina account</a> · App in sviluppo · Italia</span>
   </footer>
 </div>
 
-<script src="sito.js?v=6"></script>
-<script src="eroe.js?v=1"></script>
+<script src="sito.js?v=7"></script>
 <script src="arte.js?v=2"></script>
 </body>
 </html>

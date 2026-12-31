@@ -7,7 +7,10 @@ Come funziona l'app:
 - Look del giorno: un outfit completo scelto su temperatura media, pioggia e stagione, con una frase che spiega ogni scelta.
 - Swipe IA: si votano dei capi (mi piace, non mi piace, super like) e la stilista impara i gusti.
 - Armadio: si fotografano i propri vestiti e il look del giorno usa prima di tutto quelli.
-- Esplora: centinaia di capi di riferimento da cercare per nome, colore, stagione o pioggia, senza marche né prezzi. Il confronto prezzi con i negozi partner arriverà più avanti.
+- Calendario: si salvano gli outfit e si mettono nel giorno in cui indossarli; quel giorno compaiono nella schermata Oggi, con un avviso se il meteo non è adatto.
+- Vivid Studio: trasforma un outfit in una storia per i social, in due stili (Minimal e Archive).
+
+Vivid Violet oggi non vende capi e non guadagna sui consigli.
 
 Disponibilità: solo Italia, solo Android, in arrivo. Contatti: info@vividviolet.it
 

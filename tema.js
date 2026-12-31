@@ -3,14 +3,14 @@
 // Va caricato nella <head>, PRIMA che la pagina si disegni: così si
 // apre già nel colore giusto, senza "lampo" nero prima del bianco.
 //
-// - All'inizio segue il telefono o il computer (tema chiaro o scuro).
+// - Si apre sempre in nero, anche se il telefono è impostato su chiaro
+//   (decisione del 31/12/2026: il nero è l'aspetto del marchio).
 // - Il pulsante sole/luna (.tema) cambia al volo; la scelta resta
 //   salvata nel browser e vale per tutte le pagine del sito.
 // Senza JavaScript il sito resta nella modalità notte di sempre.
 // =====================================================================
 (() => {
   const radice = document.documentElement;
-  const sistemaChiaro = matchMedia("(prefers-color-scheme: light)");
   let scelta = null; // "giorno" o "notte" se la persona ha toccato il pulsante
   try {
     const salvata = localStorage.getItem("tema");
@@ -28,11 +28,7 @@
     }
   }
 
-  applica(scelta ?? (sistemaChiaro.matches ? "giorno" : "notte"));
-  // Se la persona non ha scelto, il sito segue il telefono anche mentre è aperto.
-  sistemaChiaro.addEventListener("change", (e) => {
-    if (!scelta) applica(e.matches ? "giorno" : "notte");
-  });
+  applica(scelta ?? "notte");
 
   document.addEventListener("DOMContentLoaded", () => {
     for (const pulsante of document.querySelectorAll(".tema")) {

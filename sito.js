@@ -3,25 +3,15 @@
 // dentro la pagina) perché la politica di sicurezza (CSP) del sito
 // permette solo script che vengono dal sito stesso.
 // =====================================================================
-// "Come funziona" si cuce quando arriva sullo schermo (vedi lo stile .cucita).
-(() => {
-  const mattina = document.querySelector(".mattina");
-  if (!mattina) return;
-  if (!("IntersectionObserver" in window)) return mattina.classList.add("cucita");
-  const oss = new IntersectionObserver((voci) => {
-    if (voci.some((v) => v.isIntersecting)) { mattina.classList.add("cucita"); oss.disconnect(); }
-  }, { threshold: 0.35 });
-  oss.observe(mattina);
-})();
 
 // L'app, schermata per schermata: sul computer il telefono resta fermo e
 // mostra la schermata del passo che stai leggendo (gli altri passi si spengono).
-// Senza questo script il telefono mostra il Look e i passi restano tutti accesi.
+// Senza questo script il telefono mostra Oggi e i passi restano tutti accesi.
 (() => {
   const corpo = document.querySelector(".corpo-app");
   if (!corpo || !("IntersectionObserver" in window)) return;
   const passi = [...corpo.querySelectorAll(".passo-app")];
-  const schermi = [...corpo.querySelectorAll(".fisso img")];
+  const schermi = [...corpo.querySelectorAll(".fisso .schermo > *")];
   const accendi = (i) => {
     passi.forEach((p, k) => p.classList.toggle("attivo", k === i));
     schermi.forEach((img, k) => img.classList.toggle("attiva", k === i));

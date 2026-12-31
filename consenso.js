@@ -60,14 +60,18 @@ html[data-tema="giorno"] .vv-consenso a { color: #6D28D9; }
 html[data-tema="giorno"] .vv-scelte button { border-color: #0B0910; color: #0B0910; }
 html[data-tema="giorno"] .vv-scelte button:hover, html[data-tema="giorno"] .vv-scelte button:focus-visible { border-color: #6D28D9; color: #6D28D9; }`;
 
+  // Lo stile serve anche solo per il link in fondo: chi ha già scelto non vede più il riquadro.
+  function mettiStile() {
+    if (document.getElementById("vv-consenso-stile")) return;
+    const st = document.createElement("style");
+    st.id = "vv-consenso-stile";
+    st.textContent = STILE;
+    document.head.appendChild(st);
+  }
+
   function banner() {
     if (document.querySelector(".vv-consenso")) return;
-    if (!document.getElementById("vv-consenso-stile")) {
-      const st = document.createElement("style");
-      st.id = "vv-consenso-stile";
-      st.textContent = STILE;
-      document.head.appendChild(st);
-    }
+    mettiStile();
     const b = document.createElement("section");
     b.className = "vv-consenso";
     b.setAttribute("aria-label", "Statistiche e cookie");
@@ -92,7 +96,8 @@ html[data-tema="giorno"] .vv-scelte button:hover, html[data-tema="giorno"] .vv-s
     const piedi = document.querySelectorAll("footer");
     const piede = piedi[piedi.length - 1];
     if (!piede) return;
-    const dove = piede.querySelector("span:last-child") || piede;
+    mettiStile();
+    const dove = piede.querySelector(":scope > span:last-child") || piede;
     const l = document.createElement("button");
     l.type = "button";
     l.className = "vv-preferenze";
